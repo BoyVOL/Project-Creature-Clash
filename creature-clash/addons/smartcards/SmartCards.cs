@@ -6,15 +6,26 @@ using System;
 public partial class SmartCards : EditorPlugin
 {
     String GlobalPath;
+
+	void LoadCustomNode(string NodeName){
+        AddCustomType(NodeName, NodeName, GD.Load<Script>(GlobalPath + "/Nodes/"+NodeName+"/"+NodeName+".cs"),
+        GD.Load<Texture2D>(GlobalPath + "/Nodes/"+NodeName+"/icon.png"));
+		GD.Print("- " + NodeName + " Node loaded");
+	}
+	
 	public override void _EnterTree()
 	{
+		GD.Print("-------------------------------------------");
         GlobalPath = ((Resource)GetScript()).ResourcePath.GetBaseDir();
+		LoadCustomNode("Card2D");
 		GD.Print("SmartCards loaded");
 		// Initialization of the plugin goes here.
 	}
 
 	public override void _ExitTree()
 	{
+		GD.Print("-------------------------------------------");
+		RemoveCustomType("Card2D");
 		GD.Print("SmartCards unloaded");
 		// Clean-up of the plugin goes here.
 	}
