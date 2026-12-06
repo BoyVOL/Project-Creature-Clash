@@ -7,8 +7,8 @@ public partial class SmartCards : EditorPlugin
 {
     String GlobalPath;
 
-	void LoadCustomNode(string NodeName){
-        AddCustomType(NodeName, NodeName, GD.Load<Script>(GlobalPath + "/Nodes/"+NodeName+"/"+NodeName+".cs"),
+	void LoadCustomNode(string NodeName, string bsaetype = "Node"){
+        AddCustomType(NodeName, bsaetype, GD.Load<Script>(GlobalPath + "/Nodes/"+NodeName+"/"+NodeName+".cs"),
         GD.Load<Texture2D>(GlobalPath + "/Nodes/"+NodeName+"/icon.png"));
 		GD.Print("- " + NodeName + " Node loaded");
 	}

@@ -1,3 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Godot.NET.Sdk/4.7.2">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -5,4 +6,7 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>CreatureClash</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Content Include="addons\smartcards\Nodes\Card2D\Card2D.cs" />
+  </ItemGroup>
 </Project>
