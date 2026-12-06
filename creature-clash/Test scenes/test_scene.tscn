@@ -1,5 +1,13 @@
 [gd_scene format=3 uid="uid://b1uktefo22581"]
 
+[ext_resource type="PackedScene" uid="uid://ofemjwdiw31y" path="res://Test scenes/TestCard.tscn" id="1_ajtuj"]
+
 [node name="TestScene" type="Node" unique_id=396528551]
 
-[node name="Test Scene" type="Node2D" parent="." unique_id=1329411520]
+[node name="2DViewport" type="Node2D" parent="." unique_id=1329411520]
+
+[node name="Card2D" parent="2DViewport" unique_id=1088934477 instance=ExtResource("1_ajtuj")]
+position = Vector2(337, 120)
+
+[node name="Card2D2" parent="2DViewport" unique_id=768704432 instance=ExtResource("1_ajtuj")]
+position = Vector2(300, 82)

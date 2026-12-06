@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ofemjwdiw31y"]
+
+[ext_resource type="Script" uid="uid://cvu50hjcq0kn2" path="res://addons/smartcards/Nodes/Card2D/Card2D.cs" id="1_nlpwl"]
+[ext_resource type="Texture2D" uid="uid://f7r7pxjlcb4s" path="res://icon.svg" id="2_ks2xb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(129.5, 127.5)
+
+[node name="Card2D" type="Area2D" unique_id=1088934477]
+script = ExtResource("1_nlpwl")
+metadata/_custom_type_script = "uid://cvu50hjcq0kn2"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=891784018]
+position = Vector2(64, 65)
+texture = ExtResource("2_ks2xb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23151581]
+position = Vector2(64.25, 64.25)
+shape = SubResource("RectangleShape2D_xrivr")
