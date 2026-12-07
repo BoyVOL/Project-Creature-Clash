@@ -8,6 +8,17 @@ public partial class Card2D : Area2D
 	{		
 	}
 
+	void ClickCheck(InputEvent @event)
+	{
+		if(@event is InputEventMouseButton)
+		{
+			InputEventMouseButton MouseButton = @event as InputEventMouseButton;
+			if (MouseButton.IsPressed()){
+				GD.Print(this.Name + @event);
+			}
+		}
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -15,7 +26,7 @@ public partial class Card2D : Area2D
 
     public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
     {
-		GD.Print(this.Name + " input");
+		ClickCheck(@event);
         base._InputEvent(viewport, @event, shapeIdx);
     }
 
