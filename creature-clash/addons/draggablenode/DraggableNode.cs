@@ -17,9 +17,7 @@ public partial class DraggableNode : EditorPlugin
 	{
 		GD.Print("-------------------------------------------");
         GlobalPath = ((Resource)GetScript()).ResourcePath.GetBaseDir();
-		LoadCustomNode("DragNode2D","Node2D");
 		LoadCustomNode("DragArea2D","Area2D");
-		LoadCustomNode("DragNode3D","Node3D");
 		GD.Print("DraggableNode loaded");
 		// Initialization of the plugin goes here.
 	}
@@ -27,9 +25,7 @@ public partial class DraggableNode : EditorPlugin
 	public override void _ExitTree()
 	{
 		GD.Print("-------------------------------------------");
-		RemoveCustomType("DragNode2D");
 		RemoveCustomType("DragArea2D");
-		RemoveCustomType("DragNode3D");
 		GD.Print("DraggableNode unloaded");
 		// Clean-up of the plugin goes here.
 	}
