@@ -1,12 +1,24 @@
 using Godot;
 using System;
+using System.ComponentModel;
 
 [GlobalClass]
 public partial class DragArea2D : Area2D
 {
-	protected void MoveWithCursor()
-	{		
-	}
+	[Export]
+	bool Holding = false;
+
+	/// <summary>
+	/// This is where Node is heading to
+	/// </summary>
+	[Export]
+	Vector2 DragTarget = Vector2.Zero;
+
+	/// <summary>
+	/// This is where you're grabbing the node
+	/// </summary>
+	[Export]
+	Vector2 HoldOrigin = Vector2.Zero;
 
 	protected void ClickCheck(InputEvent @event)
 	{
@@ -14,10 +26,29 @@ public partial class DragArea2D : Area2D
 		{
 			InputEventMouseButton MouseButton = @event as InputEventMouseButton;
 			if (MouseButton.IsPressed()){
-				GD.Print(this.Name + @event);
+				HoldOrigin = MouseButton.Position - GlobalPosition;
+				Holding = true;
 			}
 		}
 	}
+
+	protected bool LMBPressed()
+	{
+		return Input.IsMouseButtonPressed(MouseButton.Left);
+	}
+
+	protected void UpdateTarget(InputEvent @event)
+	{
+		if (LMBPressed() && Holding)
+		{
+			if(@event is InputEventMouseMotion)
+			{
+				InputEventMouseMotion MouseMotion = @event as InputEventMouseMotion;
+				DragTarget = MouseMotion.Position;
+			}
+		}
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -29,8 +60,16 @@ public partial class DragArea2D : Area2D
         base._InputEvent(viewport, @event, shapeIdx);
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    public override void _Input(InputEvent @event)
+    {
+        base._Input(@event);
+		UpdateTarget(@event);
+    }
+
+
+    public override void _Process(double delta)
+    {
+        base._Process(delta);
+		if (!LMBPressed()) Holding = false;
+    }
 }
