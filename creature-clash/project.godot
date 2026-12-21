@@ -26,7 +26,7 @@ project/assembly_name="Creature Clash"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/smartcards/plugin.cfg")
+enabled=PackedStringArray("res://addons/draggablenode/plugin.cfg", "res://addons/smartcards/plugin.cfg")
 
 [physics]
 

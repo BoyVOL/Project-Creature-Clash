@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 [GlobalClass]
-public partial class Card2D : Area2D
+public partial class Card2D : DragArea2D
 {
 	void MoveWithCursor()
 	{		
