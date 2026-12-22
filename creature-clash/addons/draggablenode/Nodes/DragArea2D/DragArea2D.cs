@@ -5,6 +5,15 @@ using System.ComponentModel;
 [GlobalClass]
 public partial class DragArea2D : Area2D
 {
+	/// <summary>
+	/// Скорость перетаскивания
+	/// </summary>
+	[Export]
+	double DragSpeed = 200;
+
+	[Export]
+	double DragMargin = 20;
+
 	[Export]
 	bool Holding = false;
 
@@ -35,6 +44,11 @@ public partial class DragArea2D : Area2D
 	protected bool LMBPressed()
 	{
 		return Input.IsMouseButtonPressed(MouseButton.Left);
+	}
+
+	protected Vector2 PivotGlobalPosition()
+	{
+		return GlobalPosition+DragTarget;
 	}
 
 	protected void UpdateTarget(InputEvent @event)

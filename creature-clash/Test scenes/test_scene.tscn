@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://b1uktefo22581"]
 
-[ext_resource type="PackedScene" uid="uid://ofemjwdiw31y" path="res://Test scenes/TestCard.tscn" id="1_ajtuj"]
-[ext_resource type="Script" uid="uid://chbsuecvnnflj" path="res://addons/smartcards/Nodes/CardCanvas/CardCanvas.cs" id="2_wq811"]
+[ext_resource type="Script" uid="uid://c7a2fw6q48vv4" path="res://addons/draggablenode/Nodes/DragCanvas2D/DragCanvas2D.cs" id="1_wq811"]
+[ext_resource type="PackedScene" uid="uid://ofemjwdiw31y" path="res://Test scenes/TestCard.tscn" id="2_fy7uu"]
 
 [node name="TestScene" type="Node" unique_id=396528551]
 
-[node name="CardCanvas" type="Node2D" parent="." unique_id=2038633311]
-script = ExtResource("2_wq811")
-metadata/_custom_type_script = "uid://chbsuecvnnflj"
+[node name="DragCanvas2D" type="Node2D" parent="." unique_id=1113290642]
+script = ExtResource("1_wq811")
+metadata/_custom_type_script = "uid://c7a2fw6q48vv4"
 
-[node name="Card2D" parent="CardCanvas" unique_id=1088934477 instance=ExtResource("1_ajtuj")]
-position = Vector2(337, 120)
+[node name="Card2D" parent="DragCanvas2D" unique_id=1088934477 instance=ExtResource("2_fy7uu")]
+position = Vector2(192, 190)
 
-[node name="Card2D2" parent="CardCanvas" unique_id=768704432 instance=ExtResource("1_ajtuj")]
-position = Vector2(300, 82)
+[node name="Card2D2" parent="DragCanvas2D" unique_id=915688469 instance=ExtResource("2_fy7uu")]
+position = Vector2(266, 273)

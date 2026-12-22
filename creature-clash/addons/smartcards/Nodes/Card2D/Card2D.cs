@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 [GlobalClass]
-public partial class Card2D : DragArea2D
+public partial class Card2D : Node2D
 {
 
 	// Called when the node enters the scene tree for the first time.

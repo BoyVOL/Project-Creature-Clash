@@ -18,6 +18,7 @@ public partial class DraggableNode : EditorPlugin
 		GD.Print("-------------------------------------------");
         GlobalPath = ((Resource)GetScript()).ResourcePath.GetBaseDir();
 		LoadCustomNode("DragArea2D","Area2D");
+		LoadCustomNode("DragCanvas2D","Node2D");
 		GD.Print("DraggableNode loaded");
 		// Initialization of the plugin goes here.
 	}
@@ -26,6 +27,7 @@ public partial class DraggableNode : EditorPlugin
 	{
 		GD.Print("-------------------------------------------");
 		RemoveCustomType("DragArea2D");
+		RemoveCustomType("DragCanvas2D");
 		GD.Print("DraggableNode unloaded");
 		// Clean-up of the plugin goes here.
 	}
