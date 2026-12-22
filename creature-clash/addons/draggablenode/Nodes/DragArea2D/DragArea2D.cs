@@ -5,14 +5,16 @@ using System.ComponentModel;
 [GlobalClass]
 public partial class DragArea2D : Area2D
 {
+	Node2D _parent = null;
+
 	/// <summary>
 	/// Скорость перетаскивания
 	/// </summary>
 	[Export]
-	double DragSpeed = 200;
+	float DragSpeed = 2000;
 
 	[Export]
-	double DragMargin = 20;
+	float DragMargin = 20;
 
 	[Export]
 	bool Holding = false;
@@ -37,6 +39,7 @@ public partial class DragArea2D : Area2D
 			if (MouseButton.IsPressed()){
 				HoldOrigin = MouseButton.Position - GlobalPosition;
 				Holding = true;
+				UpdateTarget(@event);
 			}
 		}
 	}
@@ -46,27 +49,44 @@ public partial class DragArea2D : Area2D
 		return Input.IsMouseButtonPressed(MouseButton.Left);
 	}
 
-	protected Vector2 PivotGlobalPosition()
+	protected Vector2 DragError()
 	{
-		return GlobalPosition+DragTarget;
+		Vector2 GlobalDragPivot = GlobalPosition+HoldOrigin;
+		return DragTarget-GlobalDragPivot;
+	}
+
+	protected void UpdatePosition(double delta)
+	{
+		if(DragError().Length() < DragMargin)
+		{
+			_parent.Position = DragTarget-HoldOrigin;
+		} 
+		else
+		{
+			_parent.Position += DragError().Normalized() * DragSpeed * (float)delta;
+		}
 	}
 
 	protected void UpdateTarget(InputEvent @event)
 	{
-		if (LMBPressed() && Holding)
-		{
 			if(@event is InputEventMouseMotion)
 			{
 				InputEventMouseMotion MouseMotion = @event as InputEventMouseMotion;
 				DragTarget = MouseMotion.Position;
 			}
-		}
 	}
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 	}
+
+    public override void _EnterTree()
+    {
+        base._EnterTree();
+		_parent = GetParent<Node2D>();
+    }
+
 
     public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
     {
@@ -83,7 +103,11 @@ public partial class DragArea2D : Area2D
 
     public override void _Process(double delta)
     {
-        base._Process(delta);
 		if (!LMBPressed()) Holding = false;
+		if (Holding)
+		{
+			UpdatePosition(delta);
+		}
+        base._Process(delta);
     }
 }
